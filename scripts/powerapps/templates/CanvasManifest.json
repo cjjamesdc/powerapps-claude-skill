@@ -1,0 +1,13 @@
+{
+    "FormatVersion": "0.24",
+    "Properties": {
+        "DocumentAppType": "Phone",
+        "DocumentLayoutHeight": 1136,
+        "DocumentLayoutLockOrientation": true,
+        "DocumentLayoutMaintainAspectRatio": true,
+        "DocumentLayoutOrientation": "portrait",
+        "DocumentLayoutScaleToFit": true,
+        "DocumentLayoutWidth": 640,
+        "DocumentType": "App"
+    }
+}

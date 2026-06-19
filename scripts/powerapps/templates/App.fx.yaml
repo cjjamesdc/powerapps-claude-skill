@@ -1,0 +1,60 @@
+App As appinfo:
+    BackEnabled: =false
+    OnStart: |-
+        =// NZPP starter — green palette + dark mode + standard vars
+        Set(varDarkMode, false);
+        // ---- Light mode neutrals
+        Set(varColorBg,           ColorValue("#F5F5F4"));
+        Set(varColorSurface,      RGBA(255,255,255,0.92));
+        Set(varColorBorder,       ColorValue("#E5E4E0"));
+        Set(varColorBorderMid,    ColorValue("#CCCBC6"));
+        Set(varColorTextPrimary,  ColorValue("#1C1C1A"));
+        Set(varColorTextSecond,   ColorValue("#6B6A65"));
+        Set(varColorTextMuted,    ColorValue("#9E9D98"));
+        // ---- Green accent
+        Set(varColorAccent,       ColorValue("#2D5A27"));
+        Set(varColorNavy,         ColorValue("#2D5A27"));
+        Set(varColorNavyDark,     ColorValue("#1E3D1A"));
+        Set(varColorHeroGlass,    RGBA(45,90,39,0.88));
+        Set(varColorAccentLight,  ColorValue("#EAF3DE"));
+        Set(varColorAccentBorder, ColorValue("#A8CC8C"));
+        // ---- Response button fills
+        Set(varColorAccept,       ColorValue("#EAF3DE"));
+        Set(varColorAcceptBorder, ColorValue("#A8CC8C"));
+        Set(varColorAcceptText,   ColorValue("#2D5A27"));
+        Set(varColorDecline,      ColorValue("#F5F5F4"));
+        Set(varColorDeclineBord,  ColorValue("#CCCBC6"));
+        Set(varColorDeclineText,  ColorValue("#1C1C1A"));
+        Set(varColorNCB,          ColorValue("#FDF3DC"));
+        Set(varColorNCBBorder,    ColorValue("#F5CC72"));
+        Set(varColorNCBText,      ColorValue("#7A4F0A"));
+        Set(varColorNoShow,       ColorValue("#FCEBEB"));
+        Set(varColorNoShowBord,   ColorValue("#F0AAAA"));
+        Set(varColorNoShowText,   ColorValue("#8C1F1F"));
+        Set(varColorWD,           ColorValue("#FDF3DC"));
+        Set(varColorWDBorder,     ColorValue("#F5CC72"));
+        Set(varColorWDText,       ColorValue("#7A4F0A"));
+        Set(varColorUnavail,      ColorValue("#F0EFEB"));
+        Set(varColorUnavailBord,  ColorValue("#CCCBC6"));
+        Set(varColorUnavailText,  ColorValue("#6B6A65"));
+        Set(varColorForced,       ColorValue("#FCEBEB"));
+        Set(varColorForcedBord,   ColorValue("#E07070"));
+        Set(varColorForcedText,   ColorValue("#6B1414"));
+        // ---- Session state defaults
+        Set(varSupervisor, Blank());
+        Set(varSupervisorName, "");
+        Set(varSupervisorEmail, "");
+        Set(varSupervisorUPN, "");
+        Set(varSessionID, "");
+        Set(varSessionStart, Blank());
+        Set(varSaveSuccess, false);
+        Set(varSaveMessage, "")
+    StartScreen: =LoginScreen
+    Theme: =PowerAppsTheme
+
+    Host As hostControl.DefaultHostControlVariant:
+        OnCancel: =false
+        OnEdit: =false
+        OnNew: =false
+        OnSave: =false
+        OnView: =false

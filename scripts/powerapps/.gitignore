@@ -1,0 +1,11 @@
+# macOS
+.DS_Store
+._*
+
+# Python
+__pycache__/
+*.pyc
+
+# Personal scratch
+*.swp
+*~
