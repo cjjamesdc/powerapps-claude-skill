@@ -1,28 +1,35 @@
 #!/usr/bin/env bash
 # Installs the Power Apps Canvas skill + toolchain into ~/.claude
-# Safe to re-run. Backs up anything it would overwrite to <target>.bak-<timestamp>.
+# Idempotent: keeps at most ONE backup per target (<target>.bak), replacing
+# any previous backup, so re-runs don't accumulate copies.
 set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 CLAUDE_DIR="${CLAUDE_HOME:-$HOME/.claude}"
-TS="$(date +%Y%m%d-%H%M%S)"
 
-backup() {  # $1 = path to back up if it exists
+backup() {  # $1 = path to back up if it exists (replaces any prior .bak)
   if [ -e "$1" ] || [ -L "$1" ]; then
-    mv "$1" "$1.bak-$TS"
-    echo "  backed up existing $1 -> $1.bak-$TS"
+    rm -rf "$1.bak"
+    mv "$1" "$1.bak"
+    echo "  backed up existing $1 -> $1.bak"
   fi
 }
 
 echo "Installing Power Apps skill into $CLAUDE_DIR"
-mkdir -p "$CLAUDE_DIR/commands" "$CLAUDE_DIR/scripts"
+mkdir -p "$CLAUDE_DIR/skills" "$CLAUDE_DIR/scripts"
 
-# 1. Slash command / skill
-backup "$CLAUDE_DIR/commands/powerapps.md"
-cp "$REPO_DIR/commands/powerapps.md" "$CLAUDE_DIR/commands/powerapps.md"
-echo "  installed commands/powerapps.md"
+# 1. Skill (modern format: skills/powerapps/SKILL.md + references/)
+backup "$CLAUDE_DIR/skills/powerapps"
+cp -R "$REPO_DIR/skills/powerapps" "$CLAUDE_DIR/skills/powerapps"
+echo "  installed skills/powerapps (SKILL.md + references/)"
 
-# 2. Toolkit + 3. Build templates  (skill references these by absolute path)
+# Retire the legacy slash-command file if a previous version installed it
+if [ -e "$CLAUDE_DIR/commands/powerapps.md" ]; then
+  backup "$CLAUDE_DIR/commands/powerapps.md"
+  echo "  retired legacy commands/powerapps.md (superseded by the skill)"
+fi
+
+# 2. Toolkit + 3. Build templates (the skill references these by absolute path)
 for d in powerapps powerapps-build; do
   backup "$CLAUDE_DIR/scripts/$d"
   cp -R "$REPO_DIR/scripts/$d" "$CLAUDE_DIR/scripts/$d"
@@ -33,6 +40,7 @@ done
 chmod +x "$CLAUDE_DIR"/scripts/powerapps/*.sh "$CLAUDE_DIR"/scripts/powerapps/*.py 2>/dev/null || true
 
 echo
-echo "Done. Run /powerapps in Claude Code to use it."
-echo "Note: the skill expects the 'pac' CLI (Power Platform CLI) on PATH —"
-echo "see scripts/powerapps/pac_compatibility.md for install notes."
+echo "Done. The 'powerapps' skill now loads automatically when Power Apps work"
+echo "comes up (or invoke it explicitly with /powerapps)."
+echo "Note: the skill expects the 'pac' CLI — see"
+echo "$CLAUDE_DIR/skills/powerapps/references/machine-notes.md for per-machine setup."
