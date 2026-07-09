@@ -34,13 +34,21 @@ homebrew **.NET 10** host (no DOTNET_ROOT needed). .NET 8 at
 
 ## CachyOS PC (Arch Linux)
 
-pac is not currently installed here (Power Apps work happens on the MacBook).
-If it's ever needed:
+Installed 2026-07-06:
+- Official repo .NET SDK package: `dotnet-sdk 10.0.9.sdk109-1`
+  (`dotnet --version` reports `10.0.109`).
+- Power Platform CLI: `Microsoft.PowerApps.CLI.Tool` pinned at `1.29.11`,
+  installed at `~/.dotnet/tools/pac`.
+- fish has `~/.dotnet/tools` in `fish_user_paths`, but agents should still
+  call `/home/cjjames/.dotnet/tools/pac` by full path in scripts.
+
+Install recipe:
 
 ```bash
 sudo pacman -S --needed dotnet-sdk        # or dotnet-sdk-8.0 if available
 dotnet tool install --global Microsoft.PowerApps.CLI.Tool --version 1.29.11
 # installs to ~/.dotnet/tools/pac, same path convention as the Mac
+fish_add_path ~/.dotnet/tools
 ```
 
 Note: pac on Linux is less exercised than on macOS/Windows; if
